@@ -123,3 +123,9 @@ then run the `mvn clean install -DskipTests`
 _NOTE:_
 If you want to run the quickstart with specific Narayana version you can use
 command line option `-Dversion.narayana=...`
+
+_NOTE:_
+JDK 17 or later is required. The Quarkus based quickstarts (`rts/at/annotation`,
+`rts/lra` and the Quarkus modules in `rts/lra-examples`) need JDK 21 or later,
+because Quarkus 4 does not support JDK 17. On older JDK's they are excluded from
+the build by the `quarkus-jdk21` profile and the remaining quickstarts still run.

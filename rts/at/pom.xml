@@ -59,6 +59,18 @@
     <module>recovery</module>
     <module>jta-service</module>
     <module>undertow</module>
-    <module>annotation</module>
   </modules>
+  <profiles>
+    <!-- Quarkus 4 requires at least JDK 21 so modules that depend on the
+         quarkus-maven-plugin are excluded from the build -->
+    <profile>
+      <id>quarkus-jdk21</id>
+      <activation>
+        <jdk>[21,)</jdk>
+      </activation>
+      <modules>
+        <module>annotation</module>
+      </modules>
+    </profile>
+  </profiles>
 </project>
