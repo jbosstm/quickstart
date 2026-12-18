@@ -197,7 +197,7 @@
         <!--         Using an older plugin version to have compatibility with older maven version -->
         <version.surefire.plugin>3.7.0</version.surefire.plugin>
         <version.war.plugin>3.5.1</version.war.plugin>
-        <version.weld>6.0.4.Final</version.weld>
+        <version.weld>7.0.1.Final</version.weld>
 
         <version.wildfly.plugin>6.2.1.Final</version.wildfly.plugin>
         <version.wildfly.core>34.0.1.Final</version.wildfly.core>
@@ -213,6 +213,15 @@
 
     <dependencyManagement>
         <dependencies>
+            <!-- Remark: The Narayana test-dependency-management BOM pulls in 6.0.4.Final but the quickstart
+                 now requires 7.0.1.Final so override it here:
+                 -->
+            <dependency>
+                <groupId>org.jboss.weld</groupId>
+                <artifactId>weld-core-impl</artifactId>
+                <version>${version.weld}</version>
+                <scope>test</scope>
+            </dependency>
             <dependency>
                 <groupId>org.jboss.narayana</groupId>
                 <artifactId>main-dependency-management</artifactId>
