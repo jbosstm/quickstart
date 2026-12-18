@@ -28,6 +28,20 @@
   <modules>
     <module>at</module>
     <module>lra-examples</module>
-    <module>lra</module>
   </modules>
+  <profiles>
+    <!-- Quarkus 4 requires at least JDK 21 so exclude the lra module on older JDK's.
+         Note that LRA itself is still usable on JDK 17 - this profile just skips the
+         packaging of the examples as Quarkus apps
+         -->
+    <profile>
+      <id>quarkus-jdk21</id>
+      <activation>
+        <jdk>[21,)</jdk>
+      </activation>
+      <modules>
+        <module>lra</module>
+      </modules>
+    </profile>
+  </profiles>
 </project>

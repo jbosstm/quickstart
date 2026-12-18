@@ -46,10 +46,22 @@
     </plugins>
   </build>
   <modules>
-    <module>coordinator-quarkus</module>
-    <module>lra-coordinator</module>
-    <module>cdi-participant</module>
-    <module>cdi-embedded</module>
     <module>lra-jwt</module>
   </modules>
+  <profiles>
+    <!-- Quarkus 4 requires at least JDK 21 so exclude modules that depend on quarkus on older JDK's.
+         lra-coordinator is included too because it copies the uber-jar built by coordinator-quarkus -->
+    <profile>
+      <id>quarkus-jdk21</id>
+      <activation>
+        <jdk>[21,)</jdk>
+      </activation>
+      <modules>
+        <module>coordinator-quarkus</module>
+        <module>lra-coordinator</module>
+        <module>cdi-participant</module>
+        <module>cdi-embedded</module>
+      </modules>
+    </profile>
+  </profiles>
 </project>
