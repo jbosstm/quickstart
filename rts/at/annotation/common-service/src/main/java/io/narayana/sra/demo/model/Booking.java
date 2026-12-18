@@ -3,8 +3,8 @@ package io.narayana.sra.demo.model;
 import com.fasterxml.jackson.annotation.JsonCreator;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
 import java.io.UnsupportedEncodingException;
@@ -97,8 +97,8 @@ public class Booking {
     public static Booking fromJson(String json) {
         try {
             return new ObjectMapper().readValue(json, Booking.class);
-        } catch (IOException e) {
-            return new Booking(e);
+        } catch (JacksonException e) {
+            return new Booking(new IOException(e));
         }
     }
 
@@ -210,7 +210,7 @@ public class Booking {
         }
     }
 
-    public String toJson() throws JsonProcessingException {
+    public String toJson() throws JacksonException {
         ObjectMapper objectMapper = new ObjectMapper();
 
         return objectMapper.writeValueAsString(this);
